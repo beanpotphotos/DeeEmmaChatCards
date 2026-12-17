@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<icon name="portrait_dee_emma" file="graphics/icons/portrait_dee_emma.png" />
+	<icon name="decc_highlight" file="graphics/icons/decc_highlight.png" />
+	<icon name="d4sgicon" file="graphics/icons/d4_sgicon.png" />
+	<icon name="d6sgicon" file="graphics/icons/d6_sgicon.png" />
+	<icon name="d8sgicon" file="graphics/icons/d8_sgicon.png" />
+	<icon name="d10sgicon" file="graphics/icons/d10_sgicon.png" />
+	<icon name="d12sgicon" file="graphics/icons/d12_sgicon.png" />
+	<icon name="d20sgicon" file="graphics/icons/d20_sgicon.png" />
+	<icon name="d4sricon" file="graphics/icons/d4_sricon.png" />
+	<icon name="d6sricon" file="graphics/icons/d6_sricon.png" />
+	<icon name="d8sricon" file="graphics/icons/d8_sricon.png" />
+	<icon name="d10sricon" file="graphics/icons/d10_sricon.png" />
+	<icon name="d12sricon" file="graphics/icons/d12_sricon.png" />
+	<icon name="d20sricon" file="graphics/icons/d20_sricon.png" />
+	<icon name="decc_action_save_success" file="graphics/icons/decc_action_save_success.png" />
+	<icon name="decc_action_save_success_crit" file="graphics/icons/decc_action_save_success_crit.png" />
+	<icon name="decc_action_save_failure" file="graphics/icons/decc_action_save_failure.png" />
+	<icon name="decc_action_save_failure_crit" file="graphics/icons/decc_action_save_failure_crit.png" />
+	<icon name="decc_icon_rest_long" file="graphics/icons/decc_icon_rest_long.png" />
+	<icon name="decc_icon_rest_long_dark" file="graphics/icons/decc_icon_rest_long_dark.png" />
+	<icon name="decc_icon_rest_short" file="graphics/icons/decc_icon_rest_short.png" />
+	<icon name="decc_icon_story" file="graphics/icons/decc_icon_story.png" />
+
+	<framedef name="decc_frame_round_plaque">
+		<bitmap file="graphics/frames/decc_frame_round_plaque.png" />
+		<offset>12,10,12,10</offset>
+	</framedef>
+	<framedef name="decc_frame_story">
+		<bitmap file="graphics/frames/decc_frame_story.png" />
+		<offset>14,14,14,14</offset>
+	</framedef>
+	<framedef name="decc_frame_rest_long_party">
+		<bitmap file="graphics/frames/decc_frame_rest_long_party.png" />
+		<offset>14,14,14,14</offset>
+	</framedef>
+	<framedef name="decc_frame_rest_short_party">
+		<bitmap file="graphics/frames/decc_frame_rest_short_party.png" />
+		<offset>14,14,14,14</offset>
+	</framedef>
+	<framedef name="decc_frame_rest_long_indiv">
+		<bitmap file="graphics/frames/decc_frame_rest_long_indiv.png" />
+		<offset>14,14,14,14</offset>
+	</framedef>
+	<framedef name="decc_frame_rest_short_indiv">
+		<bitmap file="graphics/frames/decc_frame_rest_short_indiv.png" />
+		<offset>14,14,14,14</offset>
+	</framedef>
+	<framedef name="decc_frame_turn_friend">
+		<bitmap file="graphics/frames/decc_frame_turn_friend.png" />
+		<offset>14,14,14,14</offset>
+	</framedef>
+	<framedef name="decc_frame_turn_friend_open">
+		<bitmap file="graphics/frames/decc_frame_turn_friend_open.png" />
+		<offset>14,14,14,14</offset>
+	</framedef>
+	<framedef name="decc_frame_turn_neutral">
+		<bitmap file="graphics/frames/decc_frame_turn_neutral.png" />
+		<offset>14,14,14,14</offset>
+	</framedef>
+	<framedef name="decc_frame_turn_neutral_open">
+		<bitmap file="graphics/frames/decc_frame_turn_neutral_open.png" />
+		<offset>14,14,14,14</offset>
+	</framedef>
+	<framedef name="decc_frame_turn_foe">
+		<bitmap file="graphics/frames/decc_frame_turn_foe.png" />
+		<offset>14,14,14,14</offset>
+	</framedef>
+	<framedef name="decc_frame_turn_foe_open">
+		<bitmap file="graphics/frames/decc_frame_turn_foe_open.png" />
+		<offset>14,14,14,14</offset>
+	</framedef>
+</root>
+

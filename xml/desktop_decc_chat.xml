@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Chronological Dual-Feed Tabbed Chat Box override of CoreRPG's "chat" windowclass:
+    - A permanent tab bar sits under contentanchor ([ Chat ] | [ Dee Emma ]).
+    - "Chat" tab shows CoreRPG's untouched <basicchatwindow name="chat" /> + chatscroll.
+    - "Dee Emma" tab shows <windowlist name="decc_cards" /> + decc_scroll with native-style
+      dice boxes, portraits, action icons, shared record links, full drag-and-drop parity,
+      and expandable Cory / Dee Emma multi-part cards.
+    - Both views and scrollbars anchor strictly to contentanchor / bottomanchor so toggling
+      visibility never triggers FGU "anchoring to an uncalculated control" warnings.
+-->
+<root>
+	<windowclass name="chat">
+		<frame>chatbox</frame>
+		<noclose />
+		<sizelimits>
+			<dynamic />
+			<minimum width="350" height="350" />
+		</sizelimits>
+		<script>
+			function onInit()
+				onLockStateChanged();
+				DeeEmmaChatCards.registerChatWindow(self);
+			end
+			function onClose()
+				DeeEmmaChatCards.unregisterChatWindow(self);
+			end
+			function onLockStateChanged()
+				resize.setVisible(not getLockState());
+			end
+		</script>
+		<sheetdata>
+			<anchor_content_chatbox_top />
+
+			<genericcontrol name="decc_tab_bar">
+				<anchored to="contentanchor" height="24">
+					<top relation="relative" offset="2" postoffset="4" />
+					<left offset="4" />
+					<right offset="-4" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+			<buttoncontrol name="tab_chat">
+				<anchored to="decc_tab_bar" position="insidetopleft" offset="0,1" height="22">
+					<right parent="decc_tab_bar" anchor="center" offset="-2" />
+				</anchored>
+				<state>
+					<frame>buttonup</frame>
+					<frameoffset>5,5,5,5</frameoffset>
+					<textres>decc_tab_chat</textres>
+					<tooltipres>decc_tooltip_tab_chat</tooltipres>
+				</state>
+				<state>
+					<frame>buttondown</frame>
+					<frameoffset>5,5,5,5</frameoffset>
+					<textres>decc_tab_chat</textres>
+					<tooltipres>decc_tooltip_tab_chat</tooltipres>
+				</state>
+				<font>button-white</font>
+				<script>
+					function onButtonPress()
+						DeeEmmaChatCards.setActiveTab("chat");
+					end
+				</script>
+			</buttoncontrol>
+			<buttoncontrol name="tab_cards">
+				<anchored to="decc_tab_bar" position="insidetopright" offset="0,1" height="22">
+					<left parent="decc_tab_bar" anchor="center" offset="2" />
+				</anchored>
+				<state>
+					<frame>buttonup</frame>
+					<frameoffset>5,5,5,5</frameoffset>
+					<textres>decc_tab_cards</textres>
+					<tooltipres>decc_tooltip_tab_cards</tooltipres>
+				</state>
+				<state>
+					<frame>buttondown</frame>
+					<frameoffset>5,5,5,5</frameoffset>
+					<textres>decc_tab_cards</textres>
+					<tooltipres>decc_tooltip_tab_cards</tooltipres>
+				</state>
+				<font>button-white</font>
+				<script>
+					function onButtonPress()
+						DeeEmmaChatCards.setActiveTab("cards");
+					end
+				</script>
+			</buttoncontrol>
+
+			<anchor_content_chatbox_bottom />
+			<basicchatentry name="entry" />
+			<basicchatentryscroll name="scrollbar_entry" />
+			<basicchatentrymode name="mode" />
+
+			<area_content_bottom name="area_controls">
+				<anchored height="30" />
+			</area_content_bottom>
+			<chat_speaker_combo name="speaker" />
+			<chat_speaker_icon name="speakericon" />
+			<chat_language_combo name="language" />
+			<chat_language_icon name="languageicon" />
+
+			<basicchatwindow name="chat" />
+			<scrollbarcontrol name="chatscroll">
+				<anchored to="contentanchor" width="15">
+					<right offset="0" />
+					<top relation="current" offset="12" />
+					<bottom parent="bottomanchor" relation="current" offset="-12" />
+				</anchored>
+				<target>chat</target>
+				<frame name="scrollbar_base" offset="0,12,0,12" />
+				<normal name="scrollbutton_normal">
+					<minimum height="40" />
+				</normal>
+			</scrollbarcontrol>
+
+			<windowlist name="decc_cards">
+				<anchored to="contentanchor">
+					<left offset="2" />
+					<right offset="-20" />
+					<top relation="current" offset="5" />
+					<bottom parent="bottomanchor" relation="current" offset="-5" />
+				</anchored>
+				<class>decc_card_plain</class>
+				<stateframe>
+					<drophilight name="chatboxhilight" offset="5,5,15,5" />
+				</stateframe>
+				<droptypes>
+					<type>dice</type>
+					<type>number</type>
+					<type>string</type>
+					<type>shortcut</type>
+					<type>attack</type>
+					<type>damage</type>
+					<type>save</type>
+					<type>check</type>
+					<type>skill</type>
+					<type>init</type>
+					<type>heal</type>
+					<type>effect</type>
+					<type>cast</type>
+					<type>death</type>
+					<type>concentration</type>
+					<type>hitdice</type>
+					<type>table</type>
+					<type>image</type>
+					<type>token</type>
+					<type>portrait</type>
+					<type>language</type>
+					<type>diceskin</type>
+				</droptypes>
+				<script>
+					function onInit()
+						local sClear = (Interface and Interface.getString and Interface.getString("decc_menu_clear")) or "";
+						local sExp = (Interface and Interface.getString and Interface.getString("decc_menu_expandall")) or "";
+						local sCol = (Interface and Interface.getString and Interface.getString("decc_menu_collapseall")) or "";
+						local sMan = (Interface and Interface.getString and Interface.getString("decc_menu_manual")) or "";
+						registerMenuItem(sMan ~= "" and sMan or "Open User Manual", "decc_icon_story", 5);
+						registerMenuItem(sClear ~= "" and sClear or "Clear Dee Emma Feed", "chatclear", 6);
+						registerMenuItem(sExp ~= "" and sExp or "Expand All Cards", "expand_down", 7);
+						registerMenuItem(sCol ~= "" and sCol or "Collapse All Cards", "expand", 8);
+					end
+					function onMenuSelection(nSelection)
+						if nSelection == 5 then
+							DeeEmmaChatCards.openManual();
+						elseif nSelection == 6 then
+							DeeEmmaChatCards.clearCards();
+						elseif nSelection == 7 then
+							DeeEmmaChatCards.expandAll();
+						elseif nSelection == 8 then
+							DeeEmmaChatCards.collapseAll();
+						end
+					end
+					function onSortCompare(w1, w2)
+						return DeeEmmaChatCards.sortCompare(w1, w2);
+					end
+					function onDragStart(_, _, _, draginfo)
+						return ActionsManager.onChatDragStart(draginfo);
+					end
+					function onDrop(_, _, draginfo)
+						return DeeEmmaChatCards.onDrop(draginfo);
+					end
+				</script>
+			</windowlist>
+			<scrollbarcontrol name="decc_scroll">
+				<anchored to="contentanchor" width="20">
+					<right offset="0" />
+					<top relation="current" offset="12" />
+					<bottom parent="bottomanchor" relation="current" offset="-12" />
+				</anchored>
+				<target>decc_cards</target>
+				<frame name="scrollbar_base" offset="0,12,0,12" />
+				<normal name="scrollbutton_normal">
+					<minimum height="40" />
+				</normal>
+			</scrollbarcontrol>
+
+			<basicchatwindowstatus name="chatstatus">
+				<anchored to="decc_tab_bar" position="belowright" offset="0,5" width="60" height="61" />
+			</basicchatwindowstatus>
+
+			<resize_chatbox name="resize" />
+		</sheetdata>
+	</windowclass>
+</root>

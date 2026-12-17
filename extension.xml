@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ================================================================================
+    Aladar's Assets: Dee Emma Chat Cards (D&D 5E)
+    ================================================================================
+    Documentation for Humans, Module Authors & AI Agents:
+      * README.md                — Feature overview, slash commands, Options & quick start
+      * AUTHORING_READ_ALOUD.md  — Story <frame> collapsible Read-Aloud card markup (inline || & multiline)
+      * AGENTS.md                — Machine-readable spec for AI agents authoring FGU modules/stories/records
+                                   OR injecting live turn cards via DeeEmmaChatCards.deliverTurnCard()
+    In-game quick reference: /decc format
+-->
+<root version="4.8" release="1.0">
+	<properties>
+		<name>Feature: Dee Emma Chat Cards</name>
+		<version>1.1.4</version>
+		<author>Aladar's Assets</author>
+		<description>Commercial-grade chronological dual-feed Tabbed Chat Box (Chat | Dee Emma) by Aladar's Assets: renders expandable action cards for attacks, saves, checks, skills, initiative, damage, healing, effects, rollable tables, XP awards, round markers, faction/color-shaded turn cards, long/short rest dividers, collapsible read-aloud Story cards, anonymous /vote polls, non-anonymous /readycheck player checklists, player join/leave cards, and a programmatic Lua/OOB card API for AI agents and companion extensions.</description>
+		<ruleset>
+			<name>5E</name>
+		</ruleset>
+		<loadorder>150</loadorder>
+	</properties>
+
+	<announcement text="Aladar's Assets: Dee Emma Chat Cards loaded! Type /decc manual for the guide or /decc format for markup syntax." font="emotefont" icon="aladars_assets_logo" />
+
+	<base>
+		<icon name="aladars_assets_logo" file="graphics/icons/aladars_assets_logo.png" />
+		<icon name="dee_emma_logo" file="graphics/icons/dee_emma_logo.png" />
+		<includefile source="strings/strings_decc.xml" />
+		<includefile source="graphics/graphics_decc.xml" />
+		<includefile source="xml/windowclass_decc_cards.xml" />
+		<includefile source="xml/desktop_decc_chat.xml" />
+
+		<script name="DeeEmmaChatCards" file="scripts/manager_decc.lua" />
+	</base>
+</root>

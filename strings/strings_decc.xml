@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<string name="option_header_decc">Dee Emma Chat Cards</string>
+	<string name="option_label_DECC_ENABLED">Dee Emma tab &amp; chat cards</string>
+	<string name="option_val_decc_on">On</string>
+	<string name="option_label_DECC_DEFAULT_TAB">Default chat tab</string>
+	<string name="option_val_decc_tab_cards">Dee Emma</string>
+	<string name="option_val_decc_tab_chat">Chat</string>
+	<string name="option_label_DECC_SUMMARY_CHAT">Dee Emma log in native Chat tab</string>
+	<string name="option_val_decc_summary">1-line summary</string>
+	<string name="option_val_decc_full">Full text</string>
+	<string name="option_val_decc_off">Off</string>
+	<string name="option_label_DECC_TURN_TINT">Active character turn tint</string>
+	<string name="option_val_decc_tint_50">50%</string>
+	<string name="option_val_decc_tint_off">Off</string>
+	<string name="option_val_decc_tint_25">25%</string>
+	<string name="option_val_decc_tint_75">75%</string>
+	<string name="option_label_DECC_DEFAULT_EXPANDED">Default card state</string>
+	<string name="option_val_decc_collapsed">Collapsed</string>
+	<string name="option_val_decc_expanded">Expanded</string>
+	<string name="option_label_DECC_COLLAPSE_STORY">Collapse long read-alouds</string>
+	<string name="decc_tab_chat">Chat</string>
+	<string name="decc_tab_cards">Dee Emma</string>
+	<string name="decc_tooltip_tab_chat">Native Fantasy Grounds chat (full history &amp; extension fallback)</string>
+	<string name="decc_tooltip_tab_cards">Chronological chat feed with expandable Dee Emma cards</string>
+	<string name="decc_tooltip_expand">Expand turn details</string>
+	<string name="decc_tooltip_collapse">Collapse turn details</string>
+	<string name="decc_menu_clear">Clear Dee Emma Feed</string>
+	<string name="decc_menu_expandall">Expand All Cards</string>
+	<string name="decc_menu_collapseall">Collapse All Cards</string>
+	<string name="decc_menu_copy">Copy Text</string>
+	<string name="decc_menu_half">Half Total</string>
+	<string name="decc_menu_double">Double Total</string>
+	<string name="decc_menu_negate">Negate Total</string>
+	<string name="decc_menu_reset">Original Total</string>
+	<string name="decc_menu_toggle">Expand / Collapse</string>
+	<string name="decc_menu_manual">Open User Manual</string>
+	<string name="decc_manual_title">Dee Emma Chat Cards — User Manual</string>
+	<string name="decc_vote_yes">Yes</string>
+	<string name="decc_vote_no">No</string>
+	<string name="decc_vote_clear">Clear</string>
+	<string name="decc_tooltip_vote_yes">Vote Yes (anonymous)</string>
+	<string name="decc_tooltip_vote_no">Vote No (anonymous)</string>
+	<string name="decc_tooltip_vote_clear">Clear your vote</string>
+	<string name="decc_tooltip_ready_toggle">Toggle Ready status</string>
+</root>

@@ -1,0 +1,1240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- Rich-text drawer body whose layout events reflow wrapped lines on resize. -->
+	<template name="decc_rich_body">
+		<genericcontrol>
+			<script>
+				function onFirstLayout()
+					if window and window.onBodyLayout then
+						window.onBodyLayout();
+					end
+				end
+				function onLayoutSizeChanged()
+					if window and window.onBodyLayout then
+						window.onBodyLayout();
+					end
+				end
+				function onDragStart(nButton, x, y, draginfo)
+					if window and window.onCardDrag then
+						return window.onCardDrag(draginfo);
+					end
+				end
+			</script>
+		</genericcontrol>
+	</template>
+
+	<!-- Clickable and draggable record/spell/URL link row used inside cards. -->
+	<windowclass name="decc_card_link">
+		<script file="scripts/decc_card_link.lua" />
+		<sheetdata>
+			<linkcontrol name="link">
+				<anchored position="insidetopleft" offset="2,2" width="20" height="20" />
+				<readonly />
+			</linkcontrol>
+			<stringcontrol name="label">
+				<anchored height="20">
+					<top offset="2" />
+					<left offset="26" />
+					<right offset="-4" />
+				</anchored>
+				<font>chatfont</font>
+				<readonly />
+				<script>
+					function onHover(bHover)
+						pcall(function() setUnderline(bHover); end);
+					end
+					function onClickDown(button)
+						if button == 1 then
+							return true;
+						end
+					end
+					function onClickRelease(button)
+						if button == 1 then
+							return window.openLink();
+						end
+					end
+					function onDragStart(_, _, _, draginfo)
+						return window.onLinkDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<genericcontrol name="sizer">
+				<anchored to="link" position="belowleft" height="2" width="1" />
+				<disabled />
+			</genericcontrol>
+		</sheetdata>
+	</windowclass>
+
+	<!-- Native-fidelity chat entry: portraits/tokens/action icons, native fonts/frames,
+	     clickable shortcut links, drag-out, and right-click copy. -->
+	<windowclass name="decc_card_plain">
+		<script file="scripts/decc_card_plain.lua" />
+		<sheetdata>
+			<genericcontrol name="avatar_icon">
+				<anchored position="insidetopleft" offset="6,4" width="36" height="36" />
+				<disabled />
+			</genericcontrol>
+			<tokencontrol name="avatar_token">
+				<anchored position="insidetopleft" offset="6,4" width="36" height="36" />
+				<readonly />
+				<disabled />
+			</tokencontrol>
+			<genericcontrol name="badge_icon">
+				<anchored position="insidetopleft" offset="26,24" width="18" height="18" />
+				<disabled />
+			</genericcontrol>
+			<stringcontrol name="timestamp">
+				<anchored position="insidetopright" offset="16,10" width="56" height="20" />
+				<font>sheettextfaded</font>
+				<right />
+				<readonly />
+			</stringcontrol>
+			<stringcontrol name="sender">
+				<anchored>
+					<top offset="10" />
+					<left offset="58" />
+					<right offset="-78" />
+				</anchored>
+				<font>sheetlabel</font>
+				<multilinespacing>16</multilinespacing>
+				<readonly />
+				<script>
+					function onFirstLayout()
+						if window and window.onHeaderLayout then
+							window.onHeaderLayout();
+						end
+					end
+					function onLayoutSizeChanged()
+						if window and window.onHeaderLayout then
+							window.onHeaderLayout();
+						end
+					end
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<stringcontrol name="body_text">
+				<anchored>
+					<top offset="4" />
+					<left offset="8" />
+					<right offset="-8" />
+				</anchored>
+				<font>chatfont</font>
+				<multilinespacing>18</multilinespacing>
+				<readonly />
+				<script>
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<windowlist name="links">
+				<anchored>
+					<top parent="body_text" anchor="bottom" offset="2" />
+					<left offset="8" />
+					<right offset="-8" />
+				</anchored>
+				<class>decc_card_link</class>
+				<noscroll />
+			</windowlist>
+			<genericcontrol name="min_pad">
+				<anchored position="insidetopleft" offset="0,0" width="1" height="1" />
+				<disabled />
+			</genericcontrol>
+			<genericcontrol name="sizer">
+				<anchored to="links" position="belowleft" height="6" width="1" />
+				<disabled />
+			</genericcontrol>
+		</sheetdata>
+	</windowclass>
+
+	<!-- Native-fidelity dice roll card: portrait/token, systemfont label, CoreRPG diebox
+	     with polygon die icons, expression, dropped-die dimming, bold total, and radial modifiers. -->
+	<windowclass name="decc_card_roll">
+		<script file="scripts/decc_card_roll.lua" />
+		<sheetdata>
+			<genericcontrol name="avatar_icon">
+				<anchored position="insidetopleft" offset="6,4" width="36" height="36" />
+				<disabled />
+			</genericcontrol>
+			<tokencontrol name="avatar_token">
+				<anchored position="insidetopleft" offset="6,4" width="36" height="36" />
+				<readonly />
+				<disabled />
+			</tokencontrol>
+			<genericcontrol name="badge_icon">
+				<anchored position="insidetopleft" offset="26,24" width="18" height="18" />
+				<disabled />
+			</genericcontrol>
+			<genericcontrol name="layout_probe">
+				<anchored height="1">
+					<top offset="0" />
+					<left offset="0" />
+					<right offset="0" />
+				</anchored>
+				<disabled />
+				<script>
+					function onFirstLayout()
+						if window and window.onCardLayout then
+							window.onCardLayout();
+						end
+					end
+					function onLayoutSizeChanged()
+						if window and window.onCardLayout then
+							window.onCardLayout();
+						end
+					end
+				</script>
+			</genericcontrol>
+			<stringcontrol name="body_text">
+				<anchored>
+					<top offset="4" />
+					<left offset="50" />
+					<right offset="-8" />
+				</anchored>
+				<font>systemfont</font>
+				<multilinespacing>18</multilinespacing>
+				<readonly />
+				<script>
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<genericcontrol name="diebox">
+				<anchored height="54" width="104">
+					<top parent="body_text" anchor="bottom" offset="4" />
+					<right offset="-6" />
+				</anchored>
+				<frame name="diebox" />
+				<script>
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</genericcontrol>
+			<genericcontrol name="min_pad">
+				<anchored position="insidetopleft" offset="0,0" width="1" height="46" />
+				<disabled />
+			</genericcontrol>
+			<genericcontrol name="sizer">
+				<anchored height="4" width="1">
+					<top parent="diebox" anchor="bottom" offset="4" />
+					<left offset="0" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+		</sheetdata>
+	</windowclass>
+
+	<!-- Expandable 5E Attack card:
+	     Collapsed: [Portrait] [Outcome Icon] [Sender]           [Timestamp] [Expand Btn]
+	                [Summary: "<Sender> attacks <Target> and HITS"]       [d20 + Total]
+	     Expanded:  ─────────────────────────────────────────────────────────────────────
+	                - Weapon / Target / Modifiers / Raw Roll
+	                [Vanilla CoreRPG diebox]
+	-->
+	<windowclass name="decc_card_attack">
+		<frame>chatframe_story</frame>
+		<script file="scripts/decc_card_attack.lua" />
+		<sheetdata>
+			<genericcontrol name="avatar_icon">
+				<anchored position="insidetopleft" offset="14,10" width="36" height="36" />
+				<disabled />
+			</genericcontrol>
+			<tokencontrol name="avatar_token">
+				<anchored position="insidetopleft" offset="14,10" width="36" height="36" />
+				<readonly />
+				<disabled />
+			</tokencontrol>
+			<genericcontrol name="badge_icon">
+				<anchored position="insidetopleft" offset="34,30" width="18" height="18" />
+				<disabled />
+			</genericcontrol>
+			<genericcontrol name="outcome_icon">
+				<anchored position="insidetopleft" offset="56,14" width="26" height="26" />
+				<disabled />
+			</genericcontrol>
+			<buttoncontrol name="expand_btn">
+				<anchored position="insidetopright" offset="16,12" width="20" height="20" />
+				<state icon="expand" tooltipres="decc_tooltip_expand" />
+				<state icon="expand_down" tooltipres="decc_tooltip_collapse" />
+				<script>
+					function onButtonPress()
+						window.setExpanded(getValue() == 1);
+					end
+				</script>
+			</buttoncontrol>
+			<stringcontrol name="timestamp">
+				<anchored to="expand_btn" position="lefthigh" offset="4,0" width="56" height="20" />
+				<font>sheettextfaded</font>
+				<right />
+				<readonly />
+			</stringcontrol>
+			<stringcontrol name="sender">
+				<anchored>
+					<top offset="10" />
+					<left offset="86" />
+					<right parent="timestamp" anchor="left" offset="-4" />
+				</anchored>
+				<font>sheetlabel</font>
+				<multilinespacing>16</multilinespacing>
+				<readonly />
+				<script>
+					function onFirstLayout()
+						if window and window.onHeaderLayout then
+							window.onHeaderLayout();
+						end
+					end
+					function onLayoutSizeChanged()
+						if window and window.onHeaderLayout then
+							window.onHeaderLayout();
+						end
+					end
+					function onClickDown(button)
+						if button == 1 then
+							return true;
+						end
+					end
+					function onClickRelease(button)
+						if button == 1 then
+							return window.toggleExpanded();
+						end
+					end
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<genericcontrol name="total_d20">
+				<anchored width="56" height="52">
+					<top offset="36" />
+					<right offset="-10" />
+				</anchored>
+				<script>
+					function onClickDown(button)
+						if button == 1 then
+							return true;
+						end
+					end
+					function onClickRelease(button)
+						if button == 1 then
+							return window.toggleExpanded();
+						end
+					end
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</genericcontrol>
+			<genericcontrol name="summary">
+				<anchored height="18">
+					<top offset="48" />
+					<left offset="14" />
+					<right offset="-70" />
+				</anchored>
+				<script>
+					function onFirstLayout()
+						if window and window.onSummaryLayout then
+							window.onSummaryLayout();
+						end
+					end
+					function onLayoutSizeChanged()
+						if window and window.onSummaryLayout then
+							window.onSummaryLayout();
+						end
+					end
+					function onClickDown(button)
+						if button == 1 then
+							return true;
+						end
+					end
+					function onClickRelease(button)
+						if button == 1 then
+							return window.toggleExpanded();
+						end
+					end
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</genericcontrol>
+			<genericcontrol name="summary_pad">
+				<anchored position="insidetopleft" offset="0,0" width="1" height="96" />
+				<disabled />
+			</genericcontrol>
+			<genericcontrol name="divider">
+				<anchored height="0">
+					<top parent="summary" anchor="bottom" offset="4" />
+					<left offset="16" />
+					<right offset="-16" />
+				</anchored>
+			</genericcontrol>
+			<decc_rich_body name="details">
+				<anchored height="0">
+					<top parent="divider" anchor="bottom" offset="0" />
+					<left offset="16" />
+					<right offset="-16" />
+				</anchored>
+			</decc_rich_body>
+			<genericcontrol name="diebox_holder">
+				<anchored height="0">
+					<top parent="details" anchor="bottom" offset="0" />
+					<left offset="16" />
+					<right offset="-16" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+			<genericcontrol name="diebox">
+				<anchored height="54" width="104">
+					<top parent="details" anchor="bottom" offset="4" />
+					<right offset="-16" />
+				</anchored>
+				<frame name="diebox" />
+				<script>
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</genericcontrol>
+			<windowlist name="links">
+				<anchored>
+					<top parent="diebox_holder" anchor="bottom" offset="0" />
+					<left offset="14" />
+					<right offset="-14" />
+				</anchored>
+				<class>decc_card_link</class>
+				<noscroll />
+			</windowlist>
+			<genericcontrol name="sizer">
+				<anchored to="links" position="belowleft" height="8" width="1" />
+				<disabled />
+			</genericcontrol>
+		</sheetdata>
+	</windowclass>
+
+	<!-- Multi-part expandable turn card:
+	     Collapsed: [Badge/Icon] [Sender]      [Timestamp] [Expand Button]
+	                [Summary line(s)]
+	     Expanded:  ────────────────────────────────────────────────────────
+	                - Bullet step 1
+	                - Bullet step 2
+	                Narrative description paragraph...
+	                [Optional clickable record links]
+	-->
+	<windowclass name="decc_card_turn">
+		<frame>chatframe_story</frame>
+		<script file="scripts/decc_card_turn.lua" />
+		<sheetdata>
+			<genericcontrol name="badge">
+				<anchored position="insidetopleft" offset="14,10" width="36" height="36" />
+			</genericcontrol>
+			<buttoncontrol name="expand_btn">
+				<anchored position="insidetopright" offset="16,12" width="20" height="20" />
+				<state icon="expand" tooltipres="decc_tooltip_expand" />
+				<state icon="expand_down" tooltipres="decc_tooltip_collapse" />
+				<script>
+					function onButtonPress()
+						window.setExpanded(getValue() == 1);
+					end
+				</script>
+			</buttoncontrol>
+			<stringcontrol name="timestamp">
+				<anchored to="expand_btn" position="lefthigh" offset="4,0" width="56" height="20" />
+				<font>sheettextfaded</font>
+				<right />
+				<readonly />
+			</stringcontrol>
+			<stringcontrol name="sender">
+				<anchored>
+					<top offset="10" />
+					<left parent="badge" anchor="right" offset="8" />
+					<right parent="timestamp" anchor="left" offset="-4" />
+				</anchored>
+				<font>sheetlabel</font>
+				<multilinespacing>16</multilinespacing>
+				<readonly />
+				<script>
+					function onClickDown(button)
+						if button == 1 and window.hasDetails() then
+							return true;
+						end
+					end
+					function onClickRelease(button)
+						if button == 1 then
+							return window.toggleExpanded();
+						end
+					end
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<stringcontrol name="summary">
+				<anchored>
+					<top parent="badge" anchor="bottom" offset="6" />
+					<left offset="16" />
+					<right offset="-16" />
+				</anchored>
+				<font>sheettext</font>
+				<multilinespacing>18</multilinespacing>
+				<readonly />
+				<script>
+					function onClickDown(button)
+						if button == 1 and window.hasDetails() then
+							return true;
+						end
+					end
+					function onClickRelease(button)
+						if button == 1 then
+							return window.toggleExpanded();
+						end
+					end
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<genericcontrol name="divider">
+				<anchored height="0">
+					<top parent="summary" anchor="bottom" offset="0" />
+					<left offset="16" />
+					<right offset="-16" />
+				</anchored>
+			</genericcontrol>
+			<decc_rich_body name="details">
+				<anchored height="0">
+					<top parent="divider" anchor="bottom" offset="0" />
+					<left offset="16" />
+					<right offset="-16" />
+				</anchored>
+			</decc_rich_body>
+			<windowlist name="links">
+				<anchored>
+					<top parent="details" anchor="bottom" offset="2" />
+					<left offset="16" />
+					<right offset="-16" />
+				</anchored>
+				<class>decc_card_link</class>
+				<noscroll />
+			</windowlist>
+			<genericcontrol name="sizer">
+				<anchored to="links" position="belowleft" height="14" width="1" />
+				<disabled />
+			</genericcontrol>
+		</sheetdata>
+	</windowclass>
+
+	<!-- Round Marker Divider: centered dark espresso & antique-gold plaque flanked by double rule rails, no outer card box -->
+	<windowclass name="decc_card_round">
+		<script file="scripts/decc_card_round.lua" />
+		<sheetdata>
+			<genericcontrol name="plaque">
+				<anchored width="176" height="36">
+					<top offset="5" />
+					<left anchor="center" offset="-88" />
+				</anchored>
+				<frame name="decc_frame_round_plaque" />
+				<disabled />
+			</genericcontrol>
+			<genericcontrol name="rail_l_top">
+				<anchored height="2">
+					<top offset="21" />
+					<left offset="6" />
+					<right parent="plaque" anchor="left" offset="-8" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+			<genericcontrol name="rail_l_bot">
+				<anchored height="1">
+					<top offset="25" />
+					<left offset="14" />
+					<right parent="plaque" anchor="left" offset="-8" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+			<genericcontrol name="rail_r_top">
+				<anchored height="2">
+					<top offset="21" />
+					<left parent="plaque" anchor="right" offset="8" />
+					<right offset="-6" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+			<genericcontrol name="rail_r_bot">
+				<anchored height="1">
+					<top offset="25" />
+					<left parent="plaque" anchor="right" offset="8" />
+					<right offset="-14" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+			<stringcontrol name="round_label">
+				<anchored height="30">
+					<top offset="8" />
+					<left parent="plaque" anchor="left" offset="6" />
+					<right parent="plaque" anchor="right" offset="-6" />
+				</anchored>
+				<font>recordsheet_header</font>
+				<center />
+				<readonly />
+				<script>
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<genericcontrol name="sizer">
+				<anchored position="insidetopleft" offset="0,46" width="1" height="2" />
+				<disabled />
+			</genericcontrol>
+		</sheetdata>
+	</windowclass>
+
+	<!-- Combat Turn Banner Card: double-thickness faction border (green/gray/red) + optional Active Character Color shaded fill -->
+	<windowclass name="decc_card_combat_turn">
+		<frame>decc_frame_turn_neutral</frame>
+		<script file="scripts/decc_card_combat_turn.lua" />
+		<sheetdata>
+			<genericcontrol name="bg_tint">
+				<anchored height="46">
+					<top offset="8" />
+					<left offset="8" />
+					<right offset="-8" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+			<genericcontrol name="avatar_icon">
+				<anchored position="insidetopleft" offset="14,13" width="36" height="36" />
+				<disabled />
+			</genericcontrol>
+			<tokencontrol name="avatar_token">
+				<anchored position="insidetopleft" offset="14,13" width="36" height="36" />
+				<readonly />
+				<disabled />
+			</tokencontrol>
+			<genericcontrol name="badge_icon">
+				<anchored position="insidetopleft" offset="34,33" width="18" height="18" />
+				<disabled />
+			</genericcontrol>
+			<stringcontrol name="turn_tag">
+				<anchored position="insidetopright" offset="16,13" width="64" height="18" />
+				<font>sheetlabel</font>
+				<right />
+				<readonly />
+			</stringcontrol>
+			<stringcontrol name="timestamp">
+				<anchored width="64" height="16">
+					<top parent="turn_tag" anchor="bottom" offset="1" />
+					<right offset="-16" />
+				</anchored>
+				<font>sheettextfaded</font>
+				<right />
+				<readonly />
+			</stringcontrol>
+			<stringcontrol name="actor_name">
+				<anchored>
+					<top offset="13" />
+					<left offset="58" />
+					<right parent="turn_tag" anchor="left" offset="-6" />
+				</anchored>
+				<font>reference-b-large</font>
+				<multilinespacing>20</multilinespacing>
+				<readonly />
+				<script>
+					function onFirstLayout()
+						if window and window.onCardLayout then
+							window.onCardLayout();
+						end
+					end
+					function onLayoutSizeChanged()
+						if window and window.onCardLayout then
+							window.onCardLayout();
+						end
+					end
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<stringcontrol name="effects_text">
+				<anchored>
+					<top offset="54" />
+					<left offset="58" />
+					<right offset="-16" />
+				</anchored>
+				<font>sheettext</font>
+				<multilinespacing>16</multilinespacing>
+				<readonly />
+				<script>
+					function onFirstLayout()
+						if window and window.onCardLayout then
+							window.onCardLayout();
+						end
+					end
+					function onLayoutSizeChanged()
+						if window and window.onCardLayout then
+							window.onCardLayout();
+						end
+					end
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<genericcontrol name="min_pad">
+				<anchored position="insidetopleft" offset="0,0" width="1" height="62" />
+				<disabled />
+			</genericcontrol>
+			<genericcontrol name="sizer">
+				<anchored height="12" width="1">
+					<top offset="50" />
+					<left offset="0" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+		</sheetdata>
+	</windowclass>
+
+	<!-- Long Rest / Short Rest Divider Card (decc_card_rest):
+	     Long Rest: tall subtle starry midnight-indigo banner + pale crescent moon crest.
+	     Short Rest: compact warm bronze-amber breather + hearth-sun crest. -->
+	<windowclass name="decc_card_rest">
+		<script file="scripts/decc_card_rest.lua" />
+		<sheetdata>
+			<genericcontrol name="banner">
+				<anchored height="54">
+					<top offset="6" />
+					<left offset="4" />
+					<right offset="-4" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+			<genericcontrol name="left_icon">
+				<anchored width="36" height="36">
+					<top offset="15" />
+					<left offset="16" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+			<tokencontrol name="left_token">
+				<anchored width="36" height="36">
+					<top offset="15" />
+					<left offset="16" />
+				</anchored>
+				<readonly />
+				<disabled />
+			</tokencontrol>
+			<genericcontrol name="right_icon">
+				<anchored width="28" height="28">
+					<top offset="19" />
+					<right offset="-16" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+			<stringcontrol name="timestamp">
+				<anchored width="56" height="16">
+					<top offset="11" />
+					<right offset="-14" />
+				</anchored>
+				<font>sheettextfaded</font>
+				<right />
+				<readonly />
+			</stringcontrol>
+			<stringcontrol name="rest_title">
+				<anchored height="28">
+					<top offset="14" />
+					<left offset="58" />
+					<right offset="-52" />
+				</anchored>
+				<font>recordsheet_header</font>
+				<center />
+				<readonly />
+				<script>
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<stringcontrol name="rest_subtitle">
+				<anchored>
+					<top offset="42" />
+					<left offset="58" />
+					<right offset="-52" />
+				</anchored>
+				<font>sheettext</font>
+				<multilinespacing>16</multilinespacing>
+				<center />
+				<readonly />
+				<script>
+					function onFirstLayout()
+						if window and window.onCardLayout then
+							window.onCardLayout();
+						end
+					end
+					function onLayoutSizeChanged()
+						if window and window.onCardLayout then
+							window.onCardLayout();
+						end
+					end
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<genericcontrol name="sizer">
+				<anchored height="2" width="1">
+					<top offset="64" />
+					<left offset="0" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+		</sheetdata>
+	</windowclass>
+
+	<!-- Anonymous /vote Poll Card (decc_card_vote):
+	     Displays anonymous tally icons (check / X / empty) + live counts + Yes / No / Clear buttons. -->
+	<windowclass name="decc_card_vote">
+		<script file="scripts/decc_card_vote.lua" />
+		<sheetdata>
+			<genericcontrol name="avatar_icon">
+				<anchored position="insidetopleft" offset="8,6" width="36" height="36" />
+				<disabled />
+			</genericcontrol>
+			<tokencontrol name="avatar_token">
+				<anchored position="insidetopleft" offset="8,6" width="36" height="36" />
+				<readonly />
+				<disabled />
+			</tokencontrol>
+			<stringcontrol name="timestamp">
+				<anchored position="insidetopright" offset="16,10" width="56" height="20" />
+				<font>sheettextfaded</font>
+				<right />
+				<readonly />
+			</stringcontrol>
+			<stringcontrol name="sender">
+				<anchored>
+					<top offset="10" />
+					<left offset="52" />
+					<right offset="-78" />
+				</anchored>
+				<font>sheetlabel</font>
+				<multilinespacing>16</multilinespacing>
+				<readonly />
+				<script>
+					function onFirstLayout()
+						if window and window.onCardLayout then window.onCardLayout(); end
+					end
+					function onLayoutSizeChanged()
+						if window and window.onCardLayout then window.onCardLayout(); end
+					end
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<stringcontrol name="prompt_text">
+				<anchored>
+					<top offset="42" />
+					<left offset="14" />
+					<right offset="-14" />
+				</anchored>
+				<font>chatfont</font>
+				<multilinespacing>18</multilinespacing>
+				<readonly />
+				<script>
+					function onFirstLayout()
+						if window and window.onCardLayout then window.onCardLayout(); end
+					end
+					function onLayoutSizeChanged()
+						if window and window.onCardLayout then window.onCardLayout(); end
+					end
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<genericcontrol name="tally_strip">
+				<anchored height="22">
+					<top offset="68" />
+					<left offset="14" />
+					<right offset="-14" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+			<stringcontrol name="tally_label">
+				<anchored>
+					<top offset="94" />
+					<left offset="14" />
+					<right offset="-14" />
+				</anchored>
+				<font>sheettext</font>
+				<multilinespacing>16</multilinespacing>
+				<readonly />
+				<script>
+					function onFirstLayout()
+						if window and window.onCardLayout then window.onCardLayout(); end
+					end
+					function onLayoutSizeChanged()
+						if window and window.onCardLayout then window.onCardLayout(); end
+					end
+				</script>
+			</stringcontrol>
+			<buttoncontrol name="btn_yes">
+				<anchored width="72" height="22">
+					<top offset="118" />
+					<left offset="14" />
+				</anchored>
+				<state>
+					<frame>buttonup</frame>
+					<frameoffset>4,4,4,4</frameoffset>
+					<textres>decc_vote_yes</textres>
+					<tooltipres>decc_tooltip_vote_yes</tooltipres>
+				</state>
+				<state>
+					<frame>buttondown</frame>
+					<frameoffset>4,4,4,4</frameoffset>
+					<textres>decc_vote_yes</textres>
+					<tooltipres>decc_tooltip_vote_yes</tooltipres>
+				</state>
+				<font>button-white</font>
+				<script>
+					function onButtonPress()
+						window.castVote("yes");
+					end
+				</script>
+			</buttoncontrol>
+			<buttoncontrol name="btn_no">
+				<anchored width="72" height="22">
+					<top offset="118" />
+					<left offset="92" />
+				</anchored>
+				<state>
+					<frame>buttonup</frame>
+					<frameoffset>4,4,4,4</frameoffset>
+					<textres>decc_vote_no</textres>
+					<tooltipres>decc_tooltip_vote_no</tooltipres>
+				</state>
+				<state>
+					<frame>buttondown</frame>
+					<frameoffset>4,4,4,4</frameoffset>
+					<textres>decc_vote_no</textres>
+					<tooltipres>decc_tooltip_vote_no</tooltipres>
+				</state>
+				<font>button-white</font>
+				<script>
+					function onButtonPress()
+						window.castVote("no");
+					end
+				</script>
+			</buttoncontrol>
+			<buttoncontrol name="btn_clear">
+				<anchored width="72" height="22">
+					<top offset="118" />
+					<left offset="170" />
+				</anchored>
+				<state>
+					<frame>buttonup</frame>
+					<frameoffset>4,4,4,4</frameoffset>
+					<textres>decc_vote_clear</textres>
+					<tooltipres>decc_tooltip_vote_clear</tooltipres>
+				</state>
+				<state>
+					<frame>buttondown</frame>
+					<frameoffset>4,4,4,4</frameoffset>
+					<textres>decc_vote_clear</textres>
+					<tooltipres>decc_tooltip_vote_clear</tooltipres>
+				</state>
+				<font>button-white</font>
+				<script>
+					function onButtonPress()
+						window.castVote("none");
+					end
+				</script>
+			</buttoncontrol>
+			<genericcontrol name="sizer">
+				<anchored height="8" width="1">
+					<top offset="146" />
+					<left offset="0" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+		</sheetdata>
+	</windowclass>
+
+	<!-- Single player row inside decc_card_ready (decc_ready_row). -->
+	<windowclass name="decc_ready_row">
+		<script file="scripts/decc_ready_row.lua" />
+		<sheetdata>
+			<genericcontrol name="check_btn">
+				<anchored position="insidetopleft" offset="2,2" width="20" height="20" />
+				<tooltipres>decc_tooltip_ready_toggle</tooltipres>
+				<script>
+					function onClickDown(button)
+						if button == 1 then return true; end
+					end
+					function onClickRelease(button)
+						if button == 1 then
+							window.toggleReady();
+							return true;
+						end
+					end
+				</script>
+			</genericcontrol>
+			<stringcontrol name="player_name">
+				<anchored height="20">
+					<top offset="2" />
+					<left offset="28" />
+					<right offset="-68" />
+				</anchored>
+				<font>sheettext</font>
+				<readonly />
+				<script>
+					function onClickDown(button)
+						if button == 1 then return true; end
+					end
+					function onClickRelease(button)
+						if button == 1 then
+							window.toggleReady();
+							return true;
+						end
+					end
+				</script>
+			</stringcontrol>
+			<stringcontrol name="status_tag">
+				<anchored height="20" width="62">
+					<top offset="2" />
+					<right offset="-2" />
+				</anchored>
+				<font>sheettextfaded</font>
+				<right />
+				<readonly />
+			</stringcontrol>
+			<genericcontrol name="sizer">
+				<anchored to="check_btn" position="belowleft" height="2" width="1" />
+				<disabled />
+			</genericcontrol>
+		</sheetdata>
+	</windowclass>
+
+	<!-- Non-anonymous Ready Check Card (decc_card_ready):
+	     Vertical list of player names and checkboxes so everyone can see who is ready. -->
+	<windowclass name="decc_card_ready">
+		<script file="scripts/decc_card_ready.lua" />
+		<sheetdata>
+			<genericcontrol name="avatar_icon">
+				<anchored position="insidetopleft" offset="10,6" width="28" height="28" />
+				<disabled />
+			</genericcontrol>
+			<stringcontrol name="timestamp">
+				<anchored position="insidetopright" offset="16,10" width="56" height="20" />
+				<font>sheettextfaded</font>
+				<right />
+				<readonly />
+			</stringcontrol>
+			<stringcontrol name="status_badge">
+				<anchored position="insidetopright" offset="74,10" width="96" height="20" />
+				<font>sheetlabel</font>
+				<right />
+				<readonly />
+			</stringcontrol>
+			<stringcontrol name="title">
+				<anchored>
+					<top offset="10" />
+					<left offset="44" />
+					<right offset="-174" />
+				</anchored>
+				<font>sheetlabel</font>
+				<multilinespacing>16</multilinespacing>
+				<readonly />
+				<script>
+					function onFirstLayout()
+						if window and window.onCardLayout then window.onCardLayout(); end
+					end
+					function onLayoutSizeChanged()
+						if window and window.onCardLayout then window.onCardLayout(); end
+					end
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<stringcontrol name="prompt_text">
+				<anchored>
+					<top offset="36" />
+					<left offset="14" />
+					<right offset="-14" />
+				</anchored>
+				<font>chatfont</font>
+				<multilinespacing>18</multilinespacing>
+				<readonly />
+				<script>
+					function onFirstLayout()
+						if window and window.onCardLayout then window.onCardLayout(); end
+					end
+					function onLayoutSizeChanged()
+						if window and window.onCardLayout then window.onCardLayout(); end
+					end
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<windowlist name="player_list">
+				<anchored>
+					<top offset="60" />
+					<left offset="14" />
+					<right offset="-14" />
+				</anchored>
+				<class>decc_ready_row</class>
+				<noscroll />
+			</windowlist>
+			<genericcontrol name="sizer">
+				<anchored to="player_list" position="belowleft" height="8" width="1" />
+				<disabled />
+			</genericcontrol>
+		</sheetdata>
+	</windowclass>
+
+	<!-- Simple Player Join / Leave Card (decc_card_presence). -->
+	<windowclass name="decc_card_presence">
+		<script file="scripts/decc_card_presence.lua" />
+		<sheetdata>
+			<genericcontrol name="status_icon">
+				<anchored position="insidetopleft" offset="10,7" width="20" height="20" />
+				<disabled />
+			</genericcontrol>
+			<stringcontrol name="timestamp">
+				<anchored position="insidetopright" offset="14,8" width="56" height="20" />
+				<font>sheettextfaded</font>
+				<right />
+				<readonly />
+			</stringcontrol>
+			<stringcontrol name="message_text">
+				<anchored>
+					<top offset="8" />
+					<left offset="36" />
+					<right offset="-74" />
+				</anchored>
+				<font>sheettext</font>
+				<multilinespacing>16</multilinespacing>
+				<readonly />
+				<script>
+					function onFirstLayout()
+						if window and window.onCardLayout then window.onCardLayout(); end
+					end
+					function onLayoutSizeChanged()
+						if window and window.onCardLayout then window.onCardLayout(); end
+					end
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<genericcontrol name="sizer">
+				<anchored height="4" width="1">
+					<top offset="30" />
+					<left offset="0" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+		</sheetdata>
+	</windowclass>
+
+	<!-- In-Game User Manual Window (decc_manual): opened via /decc manual -->
+	<windowclass name="decc_manual">
+		<frame>utilitybox</frame>
+		<placement>
+			<size width="540" height="620" />
+		</placement>
+		<sizelimits>
+			<minimum width="420" height="380" />
+			<dynamic />
+		</sizelimits>
+		<minimize>minimized_utility</minimize>
+		<tooltip textres="decc_manual_title" />
+		<script file="scripts/decc_manual.lua" />
+		<sheetdata>
+			<windowtitlebar_utilitybox name="title">
+				<resource>decc_manual_title</resource>
+			</windowtitlebar_utilitybox>
+			<windowmenubar_utilitybox name="menubar" />
+
+			<anchor_content_utilitybox_top />
+			<anchor_content_utilitybox_bottom />
+
+			<ftc_content_framed_groupbox name="text">
+				<readonly />
+			</ftc_content_framed_groupbox>
+			<scrollbar_content_text />
+		</sheetdata>
+	</windowclass>
+
+	<!-- /emote Card (decc_card_emote): character portrait + 25% opacity character color tint -->
+	<windowclass name="decc_card_emote">
+		<frame>decc_frame_turn_neutral_open</frame>
+		<script file="scripts/decc_card_emote.lua" />
+		<sheetdata>
+			<genericcontrol name="bg_tint">
+				<anchored height="42">
+					<top offset="8" />
+					<left offset="8" />
+					<right offset="-8" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+			<genericcontrol name="avatar_icon">
+				<anchored position="insidetopleft" offset="14,11" width="36" height="36" />
+				<disabled />
+			</genericcontrol>
+			<tokencontrol name="avatar_token">
+				<anchored position="insidetopleft" offset="14,11" width="36" height="36" />
+				<readonly />
+				<disabled />
+			</tokencontrol>
+			<genericcontrol name="badge_icon">
+				<anchored position="insidetopleft" offset="34,31" width="18" height="18" />
+				<disabled />
+			</genericcontrol>
+			<stringcontrol name="timestamp">
+				<anchored position="insidetopright" offset="16,12" width="56" height="18" />
+				<font>sheettextfaded</font>
+				<right />
+				<readonly />
+			</stringcontrol>
+			<stringcontrol name="emote_text">
+				<anchored>
+					<top offset="12" />
+					<left offset="58" />
+					<right offset="-76" />
+				</anchored>
+				<font>emotefont</font>
+				<multilinespacing>18</multilinespacing>
+				<readonly />
+				<script>
+					function onFirstLayout()
+						if window and window.onCardLayout then window.onCardLayout(); end
+					end
+					function onLayoutSizeChanged()
+						if window and window.onCardLayout then window.onCardLayout(); end
+					end
+					function onDragStart(_, _, _, draginfo)
+						return window.onCardDrag(draginfo);
+					end
+				</script>
+			</stringcontrol>
+			<genericcontrol name="min_pad">
+				<anchored position="insidetopleft" offset="0,0" width="1" height="58" />
+				<disabled />
+			</genericcontrol>
+			<genericcontrol name="sizer">
+				<anchored height="8" width="1">
+					<top offset="50" />
+					<left offset="0" />
+				</anchored>
+				<disabled />
+			</genericcontrol>
+		</sheetdata>
+	</windowclass>
+</root>
