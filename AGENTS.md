@@ -8,6 +8,8 @@ It covers **both** integration paths:
 1. **Static FGU Module & Campaign Content** (Stories, Encounters, Reference Manuals, Items, NPCs, Characters)
 2. **Live Programmatic Injection** (AI DM daemons, MCP bridges, and companion Lua extensions)
 
+> **Deep Internals:** For an inverted-pyramid breakdown of how `DeeEmmaChatCards` overrides the `chat` window, handles OOB host/client races, and works around FGU Lua 5.1 / XML quirks, see [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ---
 
 ## Path 1: Static FGU Content (Stories, Modules, Items, NPCs)

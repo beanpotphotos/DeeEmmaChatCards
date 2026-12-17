@@ -74,6 +74,7 @@
 ## For Module Authors & AI Agents
 - **Humans & Story Editors:** Read [AUTHORING_READ_ALOUD.md](AUTHORING_READ_ALOUD.md).
 - **AI Agents & Daemon / Extension Developers:** Read [AGENTS.md](AGENTS.md) for both static FGU XML authoring rules and the live `DeeEmmaChatCards.deliverTurnCard()` injection API.
+- **How It Works Under the Hood:** Read [ARCHITECTURE.md](ARCHITECTURE.md) for an inverted-pyramid breakdown of the dual-feed architecture, OOB sync, extension-conflict hardening, and FGU Lua 5.1 internals.
 
 ---
 
