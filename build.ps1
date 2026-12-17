@@ -1,9 +1,20 @@
 $ErrorActionPreference = "Stop"
 
 $Root = $PSScriptRoot
-$Py = "C:\Users\mpolc\AppData\Roaming\SmiteWorks\Fantasy Grounds\FG-MCP-Server\.venv\Scripts\python.exe"
 $TestScript = Join-Path $Root "tests\test_ecc.py"
 $LocalDist = Join-Path $Root "dist\DeeEmmaChatCards.ext"
+
+# Locate Python (preferring local FG-MCP-Server venv if present, otherwise PATH)
+$VenvPy = Join-Path $env:APPDATA "SmiteWorks\Fantasy Grounds\FG-MCP-Server\.venv\Scripts\python.exe"
+if (Test-Path $VenvPy) {
+    $Py = $VenvPy
+} elseif (Get-Command python -ErrorAction SilentlyContinue) {
+    $Py = (Get-Command python).Source
+} elseif (Get-Command py -ErrorAction SilentlyContinue) {
+    $Py = (Get-Command py).Source
+} else {
+    throw "Python 3 not found. Install Python 3 (with 'lupa' for tests) and ensure it is on PATH."
+}
 
 Write-Host "Running DeeEmmaChatCards verification suite..."
 & $Py $TestScript | Select-Object -Last 8
@@ -40,6 +51,3 @@ print(f"Packaged {out_zip} ({count} files, {os.path.getsize(out_zip)/1024:.1f} K
 if ($LASTEXITCODE -ne 0) {
     throw "Packaging failed."
 }
-
-# Packages to the project dist folder only. Does NOT deploy into FGU (live copy comes from the Forge).
-

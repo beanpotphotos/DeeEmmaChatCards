@@ -45,6 +45,7 @@
 | `/vote [question]` | Any | Start an anonymous Yes/No poll card |
 | `/ready [prompt]` | Any | Start a non-anonymous vertical player Ready Check card |
 | `/readycheck [prompt]` | Any | Alias for `/ready` |
+| `/decc manual` / `/decc guide` | Any | Open the in-game User Manual (with live clickable examples) |
 | `/decc cards` / `/decc on` | Any | Switch to the `Dee Emma` tab |
 | `/decc chat` / `/decc off` | Any | Switch to the native `Chat` tab |
 | `/decc expandall` | Any | Expand all collapsible cards in the feed |
@@ -73,4 +74,29 @@
 ## For Module Authors & AI Agents
 - **Humans & Story Editors:** Read [AUTHORING_READ_ALOUD.md](AUTHORING_READ_ALOUD.md).
 - **AI Agents & Daemon / Extension Developers:** Read [AGENTS.md](AGENTS.md) for both static FGU XML authoring rules and the live `DeeEmmaChatCards.deliverTurnCard()` injection API.
+
+---
+
+## Building & Testing
+
+Run the offline XML + Lua 5.1 verification suite (`lupa` required) and package `dist/DeeEmmaChatCards.ext`:
+
+```powershell
+.\build.ps1
+```
+
+Or run the test harness directly:
+
+```powershell
+python tests/test_ecc.py
+```
+
+The build script packages only Forge-allowed runtime assets (`.xml`, `.lua`, `.png`, `.jpg`, `.webp`, `.ttf`, `.fgf`), excluding `tests/`, `dist/`, `screenshots/`, and documentation files.
+
+---
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
+
 
