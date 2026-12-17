@@ -103,3 +103,4 @@ Every rule below corresponds to a real FGU engine constraint enforced in this co
 1. XML well-formedness and file existence for every `<includefile>`, `<script>`, `<icon>`, and `<framedef>` in `extension.xml`, `graphics_decc.xml`, and `windowclass_decc_cards.xml`.
 2. Zero file-scope engine globals across all `.lua` files (`L_clean`).
 3. End-to-end simulation of every card class, OOB ordering, client/host race, secrecy/whisper parity, `/vote`, `/readycheck`, `/emote`, presence, auto-color, Read-Aloud parsing, and in-game User Manual XML validity.
+
