@@ -2458,6 +2458,7 @@ end
 -- then our card OOB. In both cases the banner must wait for its own card rather than attach to
 -- an older card that happens to share the same sender/target.
 local ROLL_HEADER_FOR_BANNER = {
+	attack = "[ATTACK",
 	damage = "[DAMAGE", heal = "[HEAL", temphp = "[HEAL", recovery = "[RECOVERY",
 	save = "[SAVE", concentration = "[CONCENTRATION", systemshock = "[SYSTEM SHOCK",
 };
@@ -2502,18 +2503,32 @@ local function tryAbsorbApplyBanner(sRawText, bSecret)
 		end
 	end
 	if (not bOwnCardPending) and tBanner.sCategory == "attack" then
-		for _, bAllowAbsorbed in ipairs({ false, true }) do
-			for i = #_tCards, math.max(1, #_tCards - 11), -1 do
-				local w = _tCards[i];
-				local tMeta = _tCardMeta[w];
-				if tMeta and (tMeta.sClass == CLASS_ATTACK) and (bAllowAbsorbed or not tMeta.bApplyAbsorbed) and bannerMatchesCard(tBanner, tMeta.tData, true) then
-					tMeta.bApplyAbsorbed = true;
-					local tUpdate = buildApplyUpdate(tBanner, tMeta.tData or {}, bSecret);
-					if w.applyOutcomeUpdate then
-						w.applyOutcomeUpdate(tUpdate);
-					end
-					return true;
+		-- Mismatched-total fallback ONLY patches unresolved cards (sResult == "") so rapid
+		-- consecutive attacks can never overwrite an already-stamped HIT/MISS badge.
+		for i = #_tCards, math.max(1, #_tCards - 11), -1 do
+			local w = _tCards[i];
+			local tMeta = _tCardMeta[w];
+			local sCurRes = tMeta and tMeta.tData and trim(tMeta.tData.sResult) or "";
+			if tMeta and (tMeta.sClass == CLASS_ATTACK) and (not tMeta.bApplyAbsorbed) and (sCurRes == "") and bannerMatchesCard(tBanner, tMeta.tData, true) then
+				tMeta.bApplyAbsorbed = true;
+				local tUpdate = buildApplyUpdate(tBanner, tMeta.tData or {}, bSecret);
+				if w.applyOutcomeUpdate then
+					w.applyOutcomeUpdate(tUpdate);
 				end
+				return true;
+			end
+		end
+		-- Exact-total reaction flip (e.g. Shield changing HIT -> MISS on the same roll).
+		for i = #_tCards, math.max(1, #_tCards - 11), -1 do
+			local w = _tCards[i];
+			local tMeta = _tCardMeta[w];
+			if tMeta and (tMeta.sClass == CLASS_ATTACK) and bannerMatchesCard(tBanner, tMeta.tData, false) then
+				tMeta.bApplyAbsorbed = true;
+				local tUpdate = buildApplyUpdate(tBanner, tMeta.tData or {}, bSecret);
+				if w.applyOutcomeUpdate then
+					w.applyOutcomeUpdate(tUpdate);
+				end
+				return true;
 			end
 		end
 	end

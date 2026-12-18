@@ -3173,6 +3173,31 @@ def test_lua():
           and w_atk_eff.total_d20._widgets[3]._spec.text == "HIT",
           "8am. Client-side / 5E Reactions deferred attack banner enriches card with HIT & MISS (incl. [EFFECTS] total diff)")
 
+    # 8an. Rapid MISS -> HIT with [EFFECTS] total mismatch must NOT overwrite stamped MISS card
+    n_wins_8an = len(wins)
+    L.execute("""
+      local origHost = Session.IsHost
+      Session.IsHost = false
+      -- Attack 1: already stamped MISS (total 15)
+      OOB_HANDLERS["decc_attack_card"]({
+        type = "decc_attack_card", sCategory = "attack", sRollType = "attack",
+        sSender = "Arya", sTarget = "Treant", sLabel = "Shortbow, +2",
+        sRange = "R", sRawDesc = "[ATTACK (R)] Shortbow, +2 [MOD:DEX]",
+        sExpr = "d20+9", sTotal = "15", sMod = "9", sResult = "miss", sShowResult = "1",
+        sDieCount = "1", sDie1Type = "d20", sDie1Val = "6",
+      })
+      -- Attack 2 banner arrives with mismatched total [18] before/without card 2 resolved (must NOT retcon Attack 1!)
+      Comm.deliverChatMessage({
+        font = "systemfont",
+        text = "[Attack (R)] Shortbow, +2 [18]\\n[Arya]\\n-> [Treant]\\n[HIT]",
+      })
+      Session.IsHost = origHost
+    """)
+    w_rapid_1 = wins[n_wins_8an + 1]
+    check(w_rapid_1._class == "decc_card_attack"
+          and w_rapid_1.total_d20._widgets[3]._spec.text == "MISS",
+          "8an. Mismatched-total [HIT] banner does NOT overwrite already-stamped MISS card")
+
     # 9. Always nil return from onReceiveMessage
     all_nil = all(bool(x) for x in g.RECEIVE_RESULTS.values())
     check(all_nil, "9. onReceiveMessage returned nil on every message")
